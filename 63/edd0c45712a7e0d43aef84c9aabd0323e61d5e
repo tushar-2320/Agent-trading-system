@@ -1,0 +1,15 @@
+src/agentic_trading_system/tool_call/tool_calling.py
+  h_356021b53b8b95 5,16-20,31-32,35-50,54-57,59-60,85,94-103
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.0.0",
+  "base_commit_sha": "63edd0c45712a7e0d43aef84c9aabd0323e61d5e",
+  "branch": "tool-call",
+  "prompts": {},
+  "humans": {
+    "h_356021b53b8b95": {
+      "author": "tushar-2320 <tk1444272@gmail.com>"
+    }
+  }
+}
