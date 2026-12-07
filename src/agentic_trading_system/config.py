@@ -2,6 +2,7 @@ import os
 import sys
 
 from dotenv import load_dotenv
+from jinja2 import Environment, FileSystemLoader
 
 
 def resource_path(relative_path: str) -> str:  # TODO: CHECK FOR PATH
@@ -14,5 +15,8 @@ load_dotenv(
     verbose=True,
 )
 
+jinjaenv = Environment(
+    loader=FileSystemLoader("src/agentic_trading_system/prompts"))
 
 INDIAN_STOCK_MARKET_API_KEY = os.getenv("INDIAN_STOCK_MARKET_API_KEY")
+DEFAULT_LLM = os.getenv("DEFAULT_LLM") or "OPENAI"
