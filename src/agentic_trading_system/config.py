@@ -20,3 +20,4 @@ jinjaenv = Environment(
 
 INDIAN_STOCK_MARKET_API_KEY = os.getenv("INDIAN_STOCK_MARKET_API_KEY")
 DEFAULT_LLM = os.getenv("DEFAULT_LLM") or "OPENAI"
+DEFAULT_BROKER = os.getenv("DEFAULT_BROKER") or "UPSTOX"

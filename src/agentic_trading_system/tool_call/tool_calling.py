@@ -7,9 +7,13 @@ from typing import Union, get_args, get_origin, get_type_hints
 
 class ToolRegistry:
 
-    def __init__(self):
-        self._tools = {}
-        self._schemas = []
+    def __init__(
+        self,
+        broker: str | None = None,
+    ):
+        self._tools: dict = {}
+        self._schemas: list = []
+        self.broker = broker
 
     def register_tool(self, func: Callable):
 
