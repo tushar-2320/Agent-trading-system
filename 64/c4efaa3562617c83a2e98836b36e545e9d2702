@@ -1,0 +1,128 @@
+src/agentic_trading_system/broker_api/upstox.py
+  h_356021b53b8b95 10
+src/agentic_trading_system/tool_call/function.py
+  s_5c6db58d2d5340::t_7b3aa23c26cd3f 10,12-16
+src/agentic_trading_system/broker_api/broker.py
+  h_356021b53b8b95 3-4,14-16,18,20-21
+  s_74caade355ee5c::t_66acf77179f753 23
+  s_cab4cc6b1e3456::t_2ed7781e6af4a4 17,19
+src/agentic_trading_system/data/sample_feed/livemint_rss.xml
+  h_356021b53b8b95 1-638
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.0.0",
+  "base_commit_sha": "64c4efaa3562617c83a2e98836b36e545e9d2702",
+  "branch": "rss_feed",
+  "prompts": {
+    "s_5c6db58d2d5340": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796801910235",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "total_additions": 7,
+      "total_deletions": 1,
+      "accepted_lines": 7,
+      "overriden_lines": 0
+    },
+    "s_74caade355ee5c": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796799960381",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 1,
+      "overriden_lines": 0
+    },
+    "s_cab4cc6b1e3456": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796800913350",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "total_additions": 6,
+      "total_deletions": 1,
+      "accepted_lines": 2,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_356021b53b8b95": {
+      "author": "tushar-2320 <tk1444272@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_5c6db58d2d5340": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796801910235",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "stats": {
+        "total_additions": 7,
+        "total_deletions": 1,
+        "accepted_lines": 7,
+        "overriden_lines": 0,
+        "files": {
+          "src/agentic_trading_system/tool_call/function.py": {
+            "total_additions": 7,
+            "total_deletions": 1,
+            "accepted_lines": 7,
+            "overriden_lines": 0
+          }
+        }
+      }
+    },
+    "s_74caade355ee5c": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796799960381",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "stats": {
+        "total_additions": 1,
+        "total_deletions": 1,
+        "accepted_lines": 1,
+        "overriden_lines": 0,
+        "files": {
+          "src/agentic_trading_system/broker_api/broker.py": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          }
+        }
+      }
+    },
+    "s_cab4cc6b1e3456": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1796800913350",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "stats": {
+        "total_additions": 6,
+        "total_deletions": 1,
+        "accepted_lines": 2,
+        "overriden_lines": 0,
+        "files": {
+          "src/agentic_trading_system/broker_api/broker.py": {
+            "total_additions": 6,
+            "total_deletions": 1,
+            "accepted_lines": 2,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
