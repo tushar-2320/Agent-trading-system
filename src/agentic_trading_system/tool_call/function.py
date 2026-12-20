@@ -1,8 +1,7 @@
 from agentic_trading_system.broker_api.broker import create_broker_api
 from agentic_trading_system.config import DEFAULT_BROKER
-from agentic_trading_system.tool_call.tool_calling import ToolRegistry
+from agentic_trading_system.tool_call.tool_calling import registry
 
-registry = ToolRegistry()
 broker = create_broker_api(DEFAULT_BROKER)
 
 

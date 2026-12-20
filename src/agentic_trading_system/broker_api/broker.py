@@ -2,8 +2,6 @@ from abc import ABC, abstractmethod
 
 import aiohttp
 
-from agentic_trading_system.broker_api.upstox import UpstoxBrokerAPI
-
 
 class BrokerAPI(ABC):
 
@@ -21,6 +19,7 @@ class BrokerAPI(ABC):
 
 
 def create_broker_api(broker_name: str | None = None) -> BrokerAPI:
+    from agentic_trading_system.broker_api.upstox import UpstoxBrokerAPI
 
     if broker_name == "UPSTOX" or broker_name is None:
         return UpstoxBrokerAPI()

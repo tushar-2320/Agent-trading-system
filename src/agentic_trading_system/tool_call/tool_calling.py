@@ -82,7 +82,7 @@ class ToolRegistry:
         }
 
     @property
-    def schemas(self):
+    def schemas(self) -> list:
         return self._schemas
 
     async def execute(self, tool_name: str, arguments_json: str):
@@ -107,3 +107,6 @@ class ToolRegistry:
 
         except Exception as e:
             return json.dumps({"error": str(e)})
+
+
+registry = ToolRegistry()
