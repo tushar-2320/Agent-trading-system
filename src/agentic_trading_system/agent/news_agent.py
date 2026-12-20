@@ -1,7 +1,8 @@
-from openai import AsyncOpenAI
+from google import genai
 
 from agentic_trading_system.config import (DEFAULT_API_KEY, DEFAULT_BROKER,
-                                           DEFAULT_LLM, jinjaenv)
+                                           DEFAULT_LLM, DEFAULT_LLM_MODEL,
+                                           jinjaenv)
 from agentic_trading_system.tool_call import function  # noqa: F401
 from agentic_trading_system.tool_call.tool_calling import registry
 
@@ -20,18 +21,20 @@ class AnalyseAgent():
         )
 
     async def call_llm(self):
-        stream = await self.llm.responses.create(model="gpt-4o",
-                                                 input=[{
-                                                     "role":
-                                                     "system",
-                                                     "content":
-                                                     self.sys_prompt
-                                                 }],
-                                                 stream=True)
-        async for event in stream:
-            if event.type == "response.output_text.delta":
-                print(event.delta, end="", flush=True)
+        stream = await self.llm.aio.models.generate_content_stream(
+            model=DEFAULT_LLM_MODEL,
+            contents=self.sys_prompt,
+        )
+        async for chunk in stream:
+            if chunk.text:
+                print(chunk.text, end="", flush=True)
 
-    def get_llm(self, llm: str, api_key: str):
-        if llm == "OPENAI":
-            return AsyncOpenAI(api_key=api_key)
+    def get_llm(self, llm: str, api_key: str) -> genai.Client:
+        # if llm == "OPENAI":
+        #     return AsyncOpenAI(api_key=api_key,base_url="https://generativelanguage.googleapis.com/v1beta/openai/",)
+        client = None
+        if llm == "GEMINI":
+            client = genai.Client(api_key=api_key)
+        if not client:
+            raise ValueError("llm not initialized")
+        return client

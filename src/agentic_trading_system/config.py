@@ -19,6 +19,7 @@ jinjaenv = Environment(
     loader=FileSystemLoader("src/agentic_trading_system/prompts"))
 
 INDIAN_STOCK_MARKET_API_KEY = os.getenv("INDIAN_STOCK_MARKET_API_KEY")
-DEFAULT_LLM = os.getenv("DEFAULT_LLM") or "OPENAI"
+DEFAULT_LLM = os.getenv("DEFAULT_LLM") or "GEMINI"
+DEFAULT_LLM_MODEL = os.getenv("DEFAULT_LLM_MODEL") or "gemini-3.8-flash"
 DEFAULT_BROKER = os.getenv("DEFAULT_BROKER") or "UPSTOX"
 DEFAULT_API_KEY = os.getenv("DEFAULT_API_KEY")
