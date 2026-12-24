@@ -23,3 +23,6 @@ DEFAULT_LLM = os.getenv("DEFAULT_LLM") or "GEMINI"
 DEFAULT_LLM_MODEL = os.getenv("DEFAULT_LLM_MODEL") or "gemini-3.8-flash"
 DEFAULT_BROKER = os.getenv("DEFAULT_BROKER") or "UPSTOX"
 DEFAULT_API_KEY = os.getenv("DEFAULT_API_KEY")
+CREBRAS_API_KEY = os.getenv("CREBRAS_API_KEY")
+CREBRAS_API_URL = os.getenv("CREBRAS_API_URL") or "https://api.cerebras.ai/v1"
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
