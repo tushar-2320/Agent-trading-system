@@ -1,0 +1,15 @@
+src/agentic_trading_system/logging.py
+  h_356021b53b8b95 1-15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.0.0",
+  "base_commit_sha": "6a6fe566ea19fd8f9871f86085debec24fb77baa",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_356021b53b8b95": {
+      "author": "tushar-2320 <tk1444272@gmail.com>"
+    }
+  }
+}
