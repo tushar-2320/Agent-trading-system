@@ -4,6 +4,8 @@ from collections.abc import Callable
 from types import UnionType
 from typing import Union, get_args, get_origin, get_type_hints
 
+from agentic_trading_system.logging import logger
+
 
 class ToolRegistry:
 
@@ -86,22 +88,24 @@ class ToolRegistry:
         return self._schemas
 
     async def execute(self, tool_name: str, arguments_json: str):
+        logger.info("Executing tool: %s with arguments: %s", tool_name,
+                    arguments_json)
 
         if tool_name not in self._tools:
             return json.dumps({"error": f"Unknown tool: {tool_name}"})
 
         try:
-            kwargs = json.loads(arguments_json)
+            kwargs = json.loads(arguments_json) if arguments_json else None
 
-            if not isinstance(kwargs, dict):
-                raise ValueError("Arguments must be a JSON object")
+            # if not isinstance(kwargs, dict):
+            #     raise ValueError("Arguments must be a JSON object")
 
             func = self._tools[tool_name]
 
             if inspect.iscoroutinefunction(func):
-                result = await func(**kwargs)
+                result = await func(**kwargs) if kwargs else await func()
             else:
-                result = func(**kwargs)
+                result = func(**kwargs) if kwargs else func()
 
             return json.dumps({"result": result}, default=str)
 
