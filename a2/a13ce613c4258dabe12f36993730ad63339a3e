@@ -1,0 +1,58 @@
+src/agentic_trading_system/agent/news_agent.py
+  s_0d7f297a1c5389::t_2ad81e77abbe55 35
+src/agentic_trading_system/llm/groq.py
+  h_356021b53b8b95 9,14-15,70,95-103
+src/agentic_trading_system/config.py
+  h_356021b53b8b95 29
+src/agentic_trading_system/broker_api/broker.py
+  h_356021b53b8b95 13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.0.0",
+  "base_commit_sha": "a2a13ce613c4258dabe12f36993730ad63339a3e",
+  "branch": "main",
+  "prompts": {
+    "s_0d7f297a1c5389": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1798376487300",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "total_additions": 1,
+      "total_deletions": 1,
+      "accepted_lines": 1,
+      "overriden_lines": 0
+    }
+  },
+  "humans": {
+    "h_356021b53b8b95": {
+      "author": "tushar-2320 <tk1444272@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_0d7f297a1c5389": {
+      "agent_id": {
+        "tool": "github-copilot-tab",
+        "id": "ai_tab-1798376487300",
+        "model": "github-copilot-tab/unknown-model"
+      },
+      "human_author": "tushar-2320 <tk1444272@gmail.com>",
+      "stats": {
+        "total_additions": 1,
+        "total_deletions": 1,
+        "accepted_lines": 1,
+        "overriden_lines": 0,
+        "files": {
+          "src/agentic_trading_system/agent/news_agent.py": {
+            "total_additions": 1,
+            "total_deletions": 1,
+            "accepted_lines": 1,
+            "overriden_lines": 0
+          }
+        }
+      }
+    }
+  }
+}
