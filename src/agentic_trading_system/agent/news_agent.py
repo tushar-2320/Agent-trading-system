@@ -32,4 +32,4 @@ class AnalyseAgent():
             prompt=messages,
             tools_schema=self.tools_schemas,
         )
-        logger.info("LLM Response: %s", response)
+        logger.info("LLM Response: %s", response.strip('```json').strip('```'))

@@ -10,7 +10,7 @@ class BrokerAPI(ABC):
         pass
 
     async def get_market_news(self) -> str:
-        url = "https://www.livemint.com/rss/news"
+        url = "https://www.livemint.com/rss/markets"
         async with aiohttp.ClientSession() as session:
             async with session.get(url) as response:
                 response.raise_for_status()

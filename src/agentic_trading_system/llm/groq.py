@@ -1,13 +1,17 @@
 import json
 from typing import cast
 
+import tiktoken
 from openai import AsyncOpenAI, omit
 from openai.types.chat import (ChatCompletionMessageParam,
                                ChatCompletionToolParam)
 
+from agentic_trading_system.config import FREE_TIER_MODEL
 from agentic_trading_system.llm.llm import Llm
 from agentic_trading_system.logging import logger
 from agentic_trading_system.tool_call.tool_calling import ToolRegistry
+
+enc = tiktoken.get_encoding("o200k_base")
 
 
 class Groq(Llm):
@@ -63,6 +67,7 @@ class Groq(Llm):
                                 call.function.name, call.function.arguments)
                     result = await self.tools.execute(call.function.name,
                                                       call.function.arguments)
+                    result = _limit_text(result) if FREE_TIER_MODEL else result
                 except Exception as e:
                     logger.error("Error executing tool call: %s", e)
 
@@ -87,3 +92,12 @@ def _map_tool_to_openai_format(
             },
         })
     return _tools
+
+
+def _limit_text(
+        text,
+        max_tokens=4000):  # this to limit the tokens for free tier models.
+    tokens = enc.encode(text)
+    if len(tokens) <= max_tokens:
+        return text
+    return enc.decode(tokens[:max_tokens])
