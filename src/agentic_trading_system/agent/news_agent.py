@@ -1,3 +1,5 @@
+import asyncio
+
 from openai.types.chat import ChatCompletionToolParam
 
 from agentic_trading_system.config import (DEFAULT_BROKER, DEFAULT_LLM,
@@ -28,8 +30,7 @@ class AnalyseAgent():
     async def call_llm(self):
         logger.info("Calling LLM")
         messages = self.sys_prompt
-        response = await self.llm.generate_response(
-            prompt=messages,
-            tools_schema=self.tools_schemas,
-        )
-        logger.info("LLM Response: %s", response.strip('```json').strip('```'))
+        async for piece in self.llm.generate_response(messages,
+                                                      self.tools_schemas):
+            print(piece, end="", flush=True)
+            await asyncio.sleep(0.03)

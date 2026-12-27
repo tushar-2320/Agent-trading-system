@@ -1,9 +1,10 @@
 import json
-from typing import cast
+from collections.abc import AsyncIterator
 
 import tiktoken
 from openai import AsyncOpenAI, omit
-from openai.types.chat import (ChatCompletionMessageParam,
+from openai.types.chat import (ChatCompletionMessageFunctionToolCallParam,
+                               ChatCompletionMessageParam,
                                ChatCompletionToolParam)
 
 from agentic_trading_system.config import FREE_TIER_MODEL
@@ -28,7 +29,7 @@ class Groq(Llm):
         self,
         prompt: str,
         tools_schema: list[dict] | None = None,
-    ) -> str:
+    ) -> AsyncIterator[str]:
         messages: list[ChatCompletionMessageParam] = [{
             "role": "user",
             "content": prompt
@@ -40,43 +41,58 @@ class Groq(Llm):
                 model="openai/gpt-oss-120b",
                 messages=messages,
                 temperature=0.2,
-                # stream=True,
+                stream=True,
                 tools=_map_tool_to_openai_format(tools_schema)
                 if tools_schema else omit,
             )
-            response_message = response.choices[0].message
-
-            if not response_message.tool_calls:
-                logger.info(
-                    "No tool calls in response returning with content: %s",
-                    response_message.content)
-                return response_message.content or ""
-
-            messages.append(
-                cast(
-                    ChatCompletionMessageParam,
-                    response_message.model_dump(
-                        exclude_none=True,
-                        include={"role", "content", "tool_calls"})))
-
-            for call in response_message.tool_calls:
-                if call.type != "function":
+            content = ""
+            calls: dict[int, ChatCompletionMessageFunctionToolCallParam] = {}
+            async for chunk in response:
+                if not chunk.choices:
                     continue
+                delta = chunk.choices[0].delta
+                if delta.content:
+                    content += delta.content
+                    yield delta.content
+                for tc in delta.tool_calls or []:
+                    call = calls.setdefault(
+                        tc.index, {
+                            "id": "",
+                            "type": "function",
+                            "function": {
+                                "name": "",
+                                "arguments": ""
+                            },
+                        })
+                    if tc.id:
+                        call["id"] = tc.id
+                    if tc.function:
+                        call["function"]["name"] += tc.function.name or ""
+                        call["function"][
+                            "arguments"] += tc.function.arguments or ""
+            if not calls:
+                return
+            messages.append({
+                "role": "assistant",
+                "content": content or None,
+                "tool_calls": list(calls.values()),
+            })
+            for call in calls.values():
                 try:
-                    logger.info("Executing tool call: %s with arguments: %s",
-                                call.function.name, call.function.arguments)
-                    result = await self.tools.execute(call.function.name,
-                                                      call.function.arguments)
-                    result = _limit_text(result) if FREE_TIER_MODEL else result
+                    result = await self.tools.execute(
+                        call["function"]["name"],
+                        call["function"]["arguments"])
+                    if FREE_TIER_MODEL:
+                        result = _limit_text(result)
                 except Exception as e:
-                    logger.error("Error executing tool call: %s", e)
+                    logger.exception("Error executing tool call")
+                    result = f"Tool failed: {e}"
 
                 messages.append({
                     "role": "tool",
-                    "tool_call_id": call.id,
+                    "tool_call_id": call["id"],
                     "content": json.dumps(result, default=str),
                 })
-        return response.choices[0].message.content or ""
 
 
 def _map_tool_to_openai_format(

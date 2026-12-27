@@ -1,7 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import Any
-
-from openai.types.chat import ChatCompletionMessage
+from collections.abc import AsyncIterator
 
 from agentic_trading_system.tool_call.tool_calling import ToolRegistry
 
@@ -9,11 +7,11 @@ from agentic_trading_system.tool_call.tool_calling import ToolRegistry
 class Llm(ABC):
 
     @abstractmethod
-    async def generate_response(
+    def generate_response(
         self,
         prompt: str,
         tools_schema: list[dict] | None = None,
-    ) -> ChatCompletionMessage | Any:
+    ) -> AsyncIterator[str]:
         pass
 
 
