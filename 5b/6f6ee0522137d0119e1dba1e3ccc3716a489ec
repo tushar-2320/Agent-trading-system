@@ -1,0 +1,15 @@
+src/agentic_trading_system/prompts/analysis_prompt.jinja2
+  h_356021b53b8b95 1-2,5-6,8-14,22-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "autter_version": "3.0.0",
+  "base_commit_sha": "5b6f6ee0522137d0119e1dba1e3ccc3716a489ec",
+  "branch": "main",
+  "prompts": {},
+  "humans": {
+    "h_356021b53b8b95": {
+      "author": "tushar-2320 <tk1444272@gmail.com>"
+    }
+  }
+}
