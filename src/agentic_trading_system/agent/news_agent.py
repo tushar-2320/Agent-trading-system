@@ -46,7 +46,7 @@ class AnalyseAgent(Agent):
         )
 
     async def call_llm(self) -> NewsAgentOutputStructure | None:
-        logger.info("Calling LLM")
+        logger.info("Running news agent")
         messages = self.sys_prompt
         response = await self.llm.generate_response(
             prompt=messages,
