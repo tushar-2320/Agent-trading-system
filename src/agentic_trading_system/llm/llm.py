@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from collections.abc import AsyncIterator
 
 from agentic_trading_system.tool_call.tool_calling import ToolRegistry
 
@@ -7,11 +6,11 @@ from agentic_trading_system.tool_call.tool_calling import ToolRegistry
 class Llm(ABC):
 
     @abstractmethod
-    def generate_response(
+    async def generate_response(
         self,
         prompt: str,
         tools_schema: list[dict] | None = None,
-    ) -> AsyncIterator[str]:
+    ) -> str:
         pass
 
 

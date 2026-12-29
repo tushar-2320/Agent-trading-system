@@ -27,3 +27,5 @@ CREBRAS_API_KEY = os.getenv("CREBRAS_API_KEY")
 CREBRAS_API_URL = os.getenv("CREBRAS_API_URL") or "https://api.cerebras.ai/v1"
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 FREE_TIER_MODEL = True
+MAX_TOKEN = os.getenv("MAX_TOKEN")
+GROQ_BASE_URL = os.getenv("GROQ_BASE_URL") or "https://api.groq.com/openai/v1"

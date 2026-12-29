@@ -1,5 +1,3 @@
-from collections.abc import AsyncIterator
-
 from openai import AsyncOpenAI
 from openai.types.chat import ChatCompletionMessageParam
 
@@ -20,7 +18,7 @@ class Cerebras(Llm):
         self,
         prompt: str,
         tools: list[dict] | None = None,
-    ) -> AsyncIterator[str]:
+    ) -> str:
         messages: list[ChatCompletionMessageParam] = [
             {
                 "role": "system",
@@ -42,4 +40,4 @@ class Cerebras(Llm):
                 parts.append(token)
                 if on_token:
                     on_token(token)
-            yield "".join(parts)
+        return "".join(parts)
